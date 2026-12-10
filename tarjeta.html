@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta VIP · Barbería Torrez</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="barra-superior">
+        <div class="marca">BARBERÍA TORREZ</div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="tarjeta.html" style="color: #facc15;">Tarjeta de fidelidad</a>
+        </nav>
+    </header>
+
+    <main class="contenedor-tarjeta">
+
+        <!-- VISTA 1: REGISTRO O INGRESO DEL CLIENTE -->
+        <section id="vistaAcceso" class="caja-oscura">
+            <p class="etiqueta-amarilla">PROGRAMA VIP</p>
+            <h2>TU TARJETA DE FIDELIDAD</h2>
+            <p class="subtexto">Corte 4: bebida gratis · Corte 8: corte gratis.</p>
+
+            <!-- Formulario para cliente nuevo -->
+            <div class="grupo-formulario">
+                <label>¿Primera vez? Crea tu tarjeta:</label>
+                <input type="text" id="regNombre" placeholder="Tu nombre completo">
+                <input type="tel" id="regWhatsapp" placeholder="Tu WhatsApp (8 dígitos)">
+                <button id="btnCrearTarjeta" class="btn-amarillo ancho-total">Crear mi tarjeta</button>
+            </div>
+
+            <hr class="divisor">
+
+            <!-- Formulario para cliente que ya tiene tarjeta -->
+            <div class="grupo-formulario">
+                <label>¿Ya tienes tarjeta? Consulta tus estrellas:</label>
+                <input type="tel" id="loginWhatsapp" placeholder="Ingresa tu WhatsApp">
+                <button id="btnVerTarjeta" class="btn-oscuro ancho-total">Ver mi tarjeta</button>
+            </div>
+
+            <p class="link-barbero">
+                ¿Eres barbero? <a href="barbero.html">Entrar con mi correo</a>
+            </p>
+        </section>
+
+        <!-- VISTA 2: LA TARJETA VIP CON ESTRELLAS (Oculta al inicio) -->
+        <section id="vistaTarjetaVIP" class="tarjeta-vip" style="display: none;">
+            <div class="tarjeta-encabezado">
+                <div>
+                    <p class="etiqueta-amarilla">CLIENTE VIP</p>
+                    <h2 id="vipNombre">Carlos Mendoza</h2>
+                    <p id="vipWhatsapp" class="texto-gris">8888-8888</p>
+                </div>
+                <div class="contador-grande">
+                    <span id="vipContador">0</span>/8
+                </div>
+            </div>
+
+            <!-- Aquí se dibujarán las 8 estrellas -->
+            <div id="contenedorEstrellas" class="fila-estrellas">
+                ★ ★ ★ ★ ★ ★ ★ ★
+            </div>
+
+            <div id="cajaPremio" class="aviso-premio" style="display: none;">
+                 ¡Tienes un premio listo para reclamar en caja!
+            </div>
+
+            <p class="reglas-vip">
+                ⭐ <strong>Corte 4:</strong> Bebida gratis &nbsp;|&nbsp; 👑 <strong>Corte 8:</strong> Corte gratis
+            </p>
+
+            <button id="btnCerrarCliente" class="btn-oscuro ancho-total" style="margin-top: 20px;">Salir / Cambiar número</button>
+        </section>
+
+    </main>
+
+    <footer class="franja-amarilla">
+        ABIERTO DE 9 A 7 · EFECTIVO O TRANSFERENCIA
+    </footer>
+ <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>

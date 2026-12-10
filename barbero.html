@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Barbero · Barbería Torrez</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="barra-superior">
+        <div class="marca">BARBERÍA TORREZ <span style="color:#facc15; font-size:0.8rem;">· STAFF</span></div>
+        <nav>
+            <a href="index.html">Ver web</a>
+            <a href="tarjeta.html">Tarjeta cliente</a>
+        </nav>
+    </header>
+
+    <main class="contenedor-panel">
+
+        <!-- 1. LOGIN DE BARBERO (Página 5 abajo) -->
+        <section id="vistaLoginBarbero" class="caja-oscura">
+            <p class="etiqueta-amarilla">ACCESO PERSONAL</p>
+            <h2>INGRESO DE BARBEROS</h2>
+            <p class="subtexto">Entra con el correo del equipo para sumar cortes.</p>
+
+            <div class="grupo-formulario">
+                <input type="email" id="barberoEmail" placeholder="Correo">
+                <input type="password" id="barberoPass" placeholder="Contraseña">
+                <button id="btnLoginBarbero" class="btn-amarillo ancho-total">Entrar al panel</button>
+            </div>
+        </section>
+
+        <!-- 2. PANEL PRINCIPAL DEL BARBERO (Oculto hasta que inicie sesión) -->
+        <section id="vistaPanelBarbero" class="panel-completo" style="display: none;">
+            
+            <!-- Pestañas superiores del Barbero (Página 1 y Página 7) -->
+            <div class="barra-pestanas">
+                <div class="pestanas-grupo">
+                    <button id="tabSumar" class="pestana activa">Tarjeta VIP</button>
+                    <button id="tabResumen" class="pestana">Resumen</button>
+                </div>
+                <button id="btnSalirBarbero" class="btn-salir">Salir</button>
+            </div>
+
+            <!-- SUB-VISTA A: BUSCAR Y SUMAR CORTE (Página 1 del PDF) -->
+            <div id="contenidoSumar">
+                <div class="buscador-caja">
+                    <input type="text" id="inputBuscarCliente" placeholder="Buscar por nombre o WhatsApp...">
+                </div>
+
+                <!-- Lista de clientes (Ejemplo visual que luego llenará Supabase) -->
+                <div id="listaClientesBarbero" class="lista-clientes">
+                    
+                    <div class="item-cliente">
+                        <div class="info-cliente">
+                            <h3>Carlos Mendoza <span class="badge-progreso">4/8</span></h3>
+                            <p class="texto-gris">8888-8888 · Bebida gratis pendiente</p>
+                            <div class="barra-fondo"><div class="barra-relleno" style="width: 50%;"></div></div>
+                        </div>
+                        <button class="btn-amarillo btn-sumar">+ Sumar corte</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SUB-VISTA B: RESUMEN Y PREMIOS (Página 7 del PDF) -->
+            <div id="contenidoResumen" style="display: none;">
+                
+                <!-- 4 Tarjetas de métricas -->
+                <div class="cuadricula-metricas">
+                    <div class="card-metrica">
+                        <p>CORTES HOY</p>
+                        <h3 id="statHoy">0</h3>
+                    </div>
+                    <div class="card-metrica">
+                        <p>SEMANA</p>
+                        <h3 id="statSemana">0</h3>
+                    </div>
+                    <div class="card-metrica">
+                        <p>MES</p>
+                        <h3 id="statMes">0</h3>
+                    </div>
+                    <div class="card-metrica">
+                        <p>CLIENTES NUEVOS</p>
+                        <h3 id="statNuevos">0</h3>
+                    </div>
+                </div>
+
+                <!-- Premios por entregar -->
+                <div class="bloque-resumen">
+                    <h3> Premios por entregar</h3>
+                    <div id="listaPremios" class="lista-simple">
+                        <div class="fila-premio">
+                            <div>
+                                <strong>Carlos Mendoza</strong>
+                                <p class="texto-gris">Corte 4 · Bebida gratis</p>
+                            </div>
+                            <button class="btn-entregado">Entregado</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Últimos cortes sumados -->
+                <div class="bloque-resumen">
+                    <h3>Últimos cortes sumados</h3>
+                    <div id="listaUltimosCortes" class="lista-simple">
+                        <p class="texto-gris">Aquí aparecerán los cortes registrados hoy.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

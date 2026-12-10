@@ -1,0 +1,469 @@
+/* Quitar márgenes que traen los navegadores por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #09090b;
+    color: #ffffff;
+}
+
+/* Barra de navegación de arriba */
+.barra-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #09090b;
+}
+
+.marca {
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: #a1a1aa;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.9rem;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+/* Sección principal con la foto de fondo */
+.portada {
+     background-image: linear-gradient(to right, rgba(9, 9, 11, 0.35) 20%, rgba(9, 9, 11, 0)), url('img/portada.jpeg');
+    background-size: cover;
+    background-position: center;
+    padding: 110px 8%;
+}
+
+.etiqueta-amarilla {
+    color: #facc15;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.portada h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 15px;
+}
+
+.subtexto {
+    color: #d4d4d8;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+/* Botones */
+.botones a {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-right: 12px;
+}
+
+.btn-amarillo {
+    background-color: #facc15;
+    color: #09090b;
+}
+
+.btn-oscuro {
+    background-color: rgba(24, 24, 27, 0.8);
+    color: #ffffff;
+    border: 1px solid #3f3f46;
+}
+
+/* Franja amarilla de abajo */
+.franja-amarilla {
+    background-color: #facc15;
+    color: #09090b;
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    padding: 14px 8%;
+}
+
+/* =========================================
+   ESTILOS DE LA PÁGINA DE SERVICIOS
+   ========================================= */
+.seccion-servicios {
+    padding: 60px 8%;
+    min-height: 80vh;
+}
+
+.seccion-servicios h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 35px;
+}
+
+.cuadricula-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-servicio {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tarjeta-servicio img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.info-servicio {
+    padding: 20px;
+}
+
+.info-servicio h3 {
+    color: #facc15;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.info-servicio p {
+    color: #a1a1aa;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   ESTILOS DE LA TARJETA VIP Y FORMULARIOS
+   ========================================= */
+.contenedor-tarjeta {
+    padding: 50px 8%;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.caja-oscura, .tarjeta-vip {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 14px;
+    padding: 35px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.tarjeta-vip {
+    border: 2px solid #facc15;
+}
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.grupo-formulario label {
+    font-size: 0.9rem;
+    color: #d4d4d8;
+    font-weight: bold;
+}
+
+input {
+    background-color: #09090b;
+    border: 1px solid #3f3f46;
+    color: #ffffff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: #facc15;
+}
+
+.ancho-total {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.divisor {
+    border: none;
+    border-top: 1px solid #27272a;
+    margin: 25px 0;
+}
+
+.link-barbero {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #a1a1aa;
+}
+
+.link-barbero a {
+    color: #facc15;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Estilos internos de la Tarjeta VIP */
+.tarjeta-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.contador-grande {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #facc15;
+}
+
+.fila-estrellas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.estrella {
+    background-color: #09090b;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    padding: 15px 0;
+    font-size: 1.5rem;
+    color: #3f3f46;
+}
+
+.estrella.activa {
+    border-color: #facc15;
+    color: #facc15;
+    background-color: rgba(250, 204, 21, 0.1);
+}
+
+.aviso-premio {
+    background-color: rgba(250, 204, 21, 0.15);
+    border: 1px solid #facc15;
+    color: #facc15;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.reglas-vip {
+    font-size: 0.85rem;
+    color: #a1a1aa;
+    text-align: center;
+}
+
+.btn-oscuro {
+    background-color: #27272a;
+    color: #ffffff;
+    border: 1px solid #3f3f46;
+}
+
+.btn-oscuro:hover {
+    border-color: #facc15;
+}
+
+/* =========================================
+   ESTILOS DEL PANEL DE BARBEROS Y RESUMEN
+   ========================================= */
+.btn-oscuro {
+    background-color: #27272a;
+    color: #ffffff;
+    border: 1px solid #3f3f46;
+}
+
+.contenedor-panel {
+    padding: 40px 8%;
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.panel-completo {
+    width: 100%;
+    max-width: 800px;
+}
+
+.barra-pestanas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #27272a;
+    padding-bottom: 15px;
+}
+
+.pestanas-grupo {
+    display: flex;
+    gap: 10px;
+}
+
+.pestana {
+    background-color: #18181b;
+    color: #a1a1aa;
+    border: 1px solid #27272a;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pestana.activa {
+    background-color: #facc15;
+    color: #09090b;
+    border-color: #facc15;
+}
+
+.btn-salir {
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.buscador-caja input {
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+/* Tarjeta de cada cliente en la lista del barbero */
+.item-cliente {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.info-cliente {
+    flex: 1;
+}
+
+.badge-progreso {
+    background-color: rgba(250, 204, 21, 0.15);
+    color: #facc15;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-left: 8px;
+}
+
+.barra-fondo {
+    background-color: #27272a;
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    background-color: #facc15;
+    height: 100%;
+}
+
+.btn-sumar {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Métricas y Resumen (Página 7) */
+.cuadricula-metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card-metrica {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.card-metrica p {
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.card-metrica h3 {
+    color: #facc15;
+    font-size: 2rem;
+    margin-top: 5px;
+}
+
+.bloque-resumen {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.bloque-resumen h3 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.fila-premio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #27272a;
+}
+
+.btn-entregado {
+    background-color: #22c55e;
+    color: #09090b;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
