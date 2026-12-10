@@ -466,4 +466,54 @@ input:focus {
     font-weight: bold;
     cursor: pointer;
 }
+/* =========================================
+   ADAPTACIÓN PARA CELULARES (RESPONSIVE)
+   ========================================= */
+@media (max-width: 768px) {
+    .barra-superior {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 5%;
+        text-align: center;
+    }
+
+    .barra-superior nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+    }
+
+    .portada {
+        min-height: 82vh;
+        padding: 40px 6%;
+        background-position: center;
+    }
+
+    .contenido-portada h1 {
+        font-size: 2.6rem;
+    }
+
+    .botones {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .botones a {
+        text-align: center;
+        margin-right: 0;
+        padding: 15px;
+        font-size: 1rem;
+    }
+
+    .item-cliente {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-sumar {
+        width: 100%;
+        text-align: center;
+    }
+}
 
