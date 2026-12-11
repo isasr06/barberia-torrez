@@ -192,7 +192,8 @@ function dibujarListaClientes(lista) {
                 <div class="barra-fondo"><div class="barra-relleno" style="width: ${porcentaje}%;"></div></div>
             </div>
                        <div style="display: flex; gap: 8px; align-items: center;">
-                <button class="btn-outline" style="padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="eliminarCliente('${cliente.id}', '${cliente.nombre}')">Eliminar</button>
+                <button class="btn-outline" style="padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="eliminarCliente('${cliente.id}', '${cliente.nombre}')">Eliminar</button><button class="btn-outline" style="background: transparent; padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="restarCorte('${cliente.id}', ${cliente.cortes_actuales}, '${cliente.nombre}')">-1 corte</button>
+
                 <button class="btn-amarillo btn-sumar" onclick="sumarCorte('${cliente.id}', ${cliente.cortes_actuales})">+ Sumar corte</button>
             </div>
 
@@ -331,5 +332,43 @@ async function entregarPremio(clienteId) {
     await db.from('clientes').update({ premio_pendiente: null }).eq('id', clienteId);
     cargarResumenBarbero();
     cargarClientesBarbero();
+}
+// Quitar 1 corte si se sumó por error
+async function restarCorte(clienteId, cortesActuales, nombreCliente) {
+    if (Number(cortesActuales) <= 0) {
+        alert(`${nombreCliente} ya tiene 0 cortes.`);
+        return;
+    }
+
+    if (!confirm(`¿Quitar 1 corte por error a ${nombreCliente}?`)) return;
+
+    const nuevosCortes = Number(cortesActuales) - 1;
+    const premio = nuevosCortes === 4 ? 'Bebida gratis' : null;
+
+    const { error } = await db
+        .from('clientes')
+        .update({ cortes_actuales: nuevosCortes, premio_pendiente: premio })
+        .eq('id', clienteId);
+
+    if (error) {
+        alert('Error al quitar corte: ' + error.message);
+        return;
+    }
+
+    // Borramos el último registro de historial de ese cliente para cuadrar el Resumen
+    const { data: ultimoCorte } = await db
+        .from('historial_cortes')
+        .select('id')
+        .eq('cliente_id', clienteId)
+        .order('id', { ascending: false })
+        .limit(1)
+        .single();
+
+    if (ultimoCorte) {
+        await db.from('historial_cortes').delete().eq('id', ultimoCorte.id);
+    }
+
+    await cargarClientesBarbero();
+    await cargarResumenBarbero();
 }
 
