@@ -192,8 +192,7 @@ function dibujarListaClientes(lista) {
                 <div class="barra-fondo"><div class="barra-relleno" style="width: ${porcentaje}%;"></div></div>
             </div>
                        <div style="display: flex; gap: 8px; align-items: center;">
-                <button class="btn-outline" style="padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="eliminarCliente('${cliente.id}', '${cliente.nombre}')">Eliminar</button><button class="btn-outline" style="background: transparent; padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="restarCorte('${cliente.id}', ${cliente.cortes_actuales}, '${cliente.nombre}')">-1 corte</button>
-
+           <button class="btn-outline" style="background: transparent; padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="restarCorte('${cliente.id}', ${cliente.cortes_actuales}, '${cliente.nombre}')">-1 corte</button>
                 <button class="btn-amarillo btn-sumar" onclick="sumarCorte('${cliente.id}', ${cliente.cortes_actuales})">+ Sumar corte</button>
             </div>
 
