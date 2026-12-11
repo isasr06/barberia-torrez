@@ -278,12 +278,12 @@ async function cargarResumenBarbero() {
         if (!conPremio || conPremio.length === 0) {
             listaPremios.innerHTML = '<p class="texto-gris">No hay premios pendientes.</p>';
         } else {
-                       conPremio.forEach(c => {
+                                  conPremio.forEach(c => {
                 let tel = c.whatsapp.replace(/\D/g, '');
                 if (tel.length === 8) tel = '505' + tel;
 
                 const mensaje = encodeURIComponent(
-                    `¡Hola ${c.nombre}! Te saludamos de Barbería Torrez. Queremos avisarte que ya tienes disponible tu *${c.premio_pendiente}* por tu fidelidad. ¡Te esperamos cuando gustes sin pena!`
+                    `¡Hola ${c.nombre}! Te saludamos de Barbería Torrez. Te avisamos que ya tienes disponible tu *${c.premio_pendiente}* por tu fidelidad. ¡Te esperamos en tu próxima visita para reclamarlo!`
                 );
 
                 listaPremios.innerHTML += `
@@ -293,13 +293,13 @@ async function cargarResumenBarbero() {
                             <p class="texto-gris">${c.whatsapp} · ${c.premio_pendiente}</p>
                         </div>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                          <a href="https://wa.me/${tel}?text=${mensaje}"
- target="_blank" class="btn-entregado" style="background: #22c55e; color: #000; text-decoration: none;">WhatsApp</a>
+                            <a href="whatsapp://send?phone=${tel}&text=${mensaje}" class="btn-entregado" style="background: #22c55e; color: #000; text-decoration: none;">WhatsApp</a>
                             <button class="btn-entregado" onclick="entregarPremio('${c.id}')">Entregado</button>
                         </div>
                     </div>
                 `;
             });
+
 
         }
     }
