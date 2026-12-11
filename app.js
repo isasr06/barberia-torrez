@@ -14,16 +14,26 @@ function mostrarTarjetaVIP(cliente) {
     document.getElementById('vipNombre').innerText = cliente.nombre;
     document.getElementById('vipWhatsapp').innerText = cliente.whatsapp;
     document.getElementById('vipContador').innerText = cliente.cortes_actuales;
-
-    // Dibujamos las 8 estrellas (amarillas las que ya tiene, grises las que faltan)
+    // Dibujar las 8 casillas (4 = Bebida, 8 = Tijeras, resto = Estrella)
     const contenedor = document.getElementById('contenedorEstrellas');
-    contenedor.innerHTML = ''; 
+    contenedor.innerHTML = '';
     for (let i = 1; i <= 8; i++) {
-        const estrella = document.createElement('div');
-        estrella.className = i <= cliente.cortes_actuales ? 'estrella activa' : 'estrella';
-        estrella.innerText = '★';
-        contenedor.appendChild(estrella);
+        const casilla = document.createElement('div');
+        casilla.className = i <= cliente.cortes_actuales ? 'estrella activa' : 'estrella';
+        
+        if (i === 4) {
+            casilla.innerText = '🥤';
+            casilla.title = '4to corte: Bebida gratis';
+        } else if (i === 8) {
+            casilla.innerText = '✂️';
+            casilla.title = '8vo corte: Corte gratis';
+        } else {
+            casilla.innerText = '★';
+        }
+        
+        contenedor.appendChild(casilla);
     }
+
 
     // Si tiene premio pendiente, mostramos el aviso
     const cajaPremio = document.getElementById('cajaPremio');
@@ -181,7 +191,11 @@ function dibujarListaClientes(lista) {
                 <p class="texto-gris">${cliente.whatsapp}${textoPremio}</p>
                 <div class="barra-fondo"><div class="barra-relleno" style="width: ${porcentaje}%;"></div></div>
             </div>
-            <button class="btn-amarillo btn-sumar" onclick="sumarCorte('${cliente.id}', ${cliente.cortes_actuales})">+ Sumar corte</button>
+                       <div style="display: flex; gap: 8px; align-items: center;">
+                <button class="btn-outline" style="padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="eliminarCliente('${cliente.id}', '${cliente.nombre}')">Eliminar</button>
+                <button class="btn-amarillo btn-sumar" onclick="sumarCorte('${cliente.id}', ${cliente.cortes_actuales})">+ Sumar corte</button>
+            </div>
+
         `;
         contenedor.appendChild(tarjeta);
     });
@@ -264,17 +278,29 @@ async function cargarResumenBarbero() {
         if (!conPremio || conPremio.length === 0) {
             listaPremios.innerHTML = '<p class="texto-gris">No hay premios pendientes.</p>';
         } else {
-            conPremio.forEach(c => {
+                       conPremio.forEach(c => {
+                let tel = c.whatsapp.replace(/\D/g, '');
+                if (tel.length === 8) tel = '505' + tel;
+
+                const mensaje = encodeURIComponent(
+                    `¡Hola ${c.nombre}! Te saludamos de Barbería Torrez. Queremos avisarte que ya tienes disponible tu *${c.premio_pendiente}* por tu fidelidad. ¡Te esperamos cuando gustes sin pena!`
+                );
+
                 listaPremios.innerHTML += `
                     <div class="fila-premio">
                         <div>
                             <strong>${c.nombre}</strong>
                             <p class="texto-gris">${c.whatsapp} · ${c.premio_pendiente}</p>
                         </div>
-                        <button class="btn-entregado" onclick="entregarPremio('${c.id}')">Entregado</button>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                          <a href="https://wa.me/${tel}?text=${mensaje}"
+ target="_blank" class="btn-entregado" style="background: #22c55e; color: #000; text-decoration: none;">WhatsApp</a>
+                            <button class="btn-entregado" onclick="entregarPremio('${c.id}')">Entregado</button>
+                        </div>
                     </div>
                 `;
             });
+
         }
     }
 
