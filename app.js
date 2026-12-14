@@ -191,10 +191,13 @@ function dibujarListaClientes(lista) {
                 <p class="texto-gris">${cliente.whatsapp}${textoPremio}</p>
                 <div class="barra-fondo"><div class="barra-relleno" style="width: ${porcentaje}%;"></div></div>
             </div>
-                       <div style="display: flex; gap: 8px; align-items: center;">
-           <button class="btn-outline" style="background: transparent; padding: 8px 12px; font-size: 0.85rem; border-color: #ef4444; color: #ef4444;" onclick="restarCorte('${cliente.id}', ${cliente.cortes_actuales}, '${cliente.nombre}')">-1 corte</button>
+           
+                        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                <button class="btn-outline" style="background: transparent; padding: 8px 10px; font-size: 0.8rem; border-color: #71717a; color: #a1a1aa;" onclick="eliminarCliente('${cliente.id}', '${cliente.nombre}')">Eliminar</button>
+                <button class="btn-outline" style="background: transparent; padding: 8px 10px; font-size: 0.8rem; border-color: #ef4444; color: #ef4444;" onclick="restarCorte('${cliente.id}', ${cliente.cortes_actuales}, '${cliente.nombre}')">-1 corte</button>
                 <button class="btn-amarillo btn-sumar" onclick="sumarCorte('${cliente.id}', ${cliente.cortes_actuales})">+ Sumar corte</button>
             </div>
+
 
         `;
         contenedor.appendChild(tarjeta);
@@ -370,4 +373,23 @@ async function restarCorte(clienteId, cortesActuales, nombreCliente) {
     await cargarClientesBarbero();
     await cargarResumenBarbero();
 }
+// Eliminar tarjeta completa (por número mal escrito o duplicado)
+async function eliminarCliente(clienteId, nombreCliente) {
+    if (!confirm(` ¿Eliminar por completo la tarjeta de ${nombreCliente}?`)) return;
+    if (!confirm(`Confirmación final: Se borrará a ${nombreCliente} y todos sus cortes. ¿Continuar?`)) return;
+
+    const { error } = await db
+        .from('clientes')
+        .delete()
+        .eq('id', clienteId);
+
+    if (error) {
+        alert('Error al eliminar tarjeta: ' + error.message);
+        return;
+    }
+
+    await cargarClientesBarbero();
+    await cargarResumenBarbero();
+}
+
 
